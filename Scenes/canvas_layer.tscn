@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://bp62ich1b00ri"]
+
+[ext_resource type="Shader" uid="uid://blsr4kg3r4dnv" path="res://Screen/screen_effect.gdshader" id="1_5oaki"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q85f0"]
+shader = ExtResource("1_5oaki")
+
+[sub_resource type="QuadMesh" id="QuadMesh_p1mel"]
+size = Vector2(1280, 720)
+center_offset = Vector3(640, 360, 0)
+
+[node name="CanvasLayer" type="CanvasLayer"]
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="."]
+material = SubResource("ShaderMaterial_q85f0")
+mesh = SubResource("QuadMesh_p1mel")

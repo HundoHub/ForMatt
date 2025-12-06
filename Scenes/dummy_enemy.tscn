@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://bg8a2vlwt2mp4"]
+
+[ext_resource type="Script" uid="uid://po0nmwffa83u" path="res://DummyEnemy.gd" id="1_fb4qn"]
+[ext_resource type="Texture2D" uid="uid://dxppnt7c1mphd" path="res://Assets/Tile Assets/EnemyDummy.png" id="2_ixxsm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1olgf"]
+size = Vector2(4, 7)
+
+[node name="DummyEnemy" type="Node2D"]
+script = ExtResource("1_fb4qn")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_ixxsm")
+
+[node name="BattleZone" type="Area2D" parent="."]
+
+[node name="BattleZoneCollision" type="CollisionShape2D" parent="BattleZone"]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_1olgf")
+
+[connection signal="body_entered" from="BattleZone" to="." method="_on_battle_zone_body_entered"]

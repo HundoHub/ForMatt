@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://b2k64sqjh1myd"]
+
+[ext_resource type="Script" uid="uid://bkfufq6or5by6" path="res://CoinScript.gd" id="1_7piab"]
+[ext_resource type="Texture2D" uid="uid://c8fq7corrsj26" path="res://Assets/GoldCoin.png" id="2_n3kr8"]
+[ext_resource type="AudioStream" uid="uid://x5auxwx01trs" path="res://Assets/Sounds/coin-collision-sound-342335.mp3" id="3_n3kr8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4rkav"]
+size = Vector2(2, 2)
+
+[node name="Coin" type="Node2D"]
+script = ExtResource("1_7piab")
+
+[node name="CoinArea" type="Area2D" parent="." groups=["player"]]
+script = ExtResource("1_7piab")
+
+[node name="CoinCollision" type="CollisionShape2D" parent="CoinArea"]
+shape = SubResource("RectangleShape2D_4rkav")
+
+[node name="GoldCoin" type="Sprite2D" parent="."]
+position = Vector2(0, -1)
+texture = ExtResource("2_n3kr8")
+
+[node name="CoinAudioPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_n3kr8")
+
+[connection signal="body_entered" from="CoinArea" to="." method="OnCoinBodyEntered"]

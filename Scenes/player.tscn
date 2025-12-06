@@ -1,0 +1,131 @@
+[gd_scene load_steps=22 format=3 uid="uid://gytruqvjywjv"]
+
+[ext_resource type="Script" uid="uid://vewnie5jsucg" path="res://Scripts/player.gd" id="1_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://duyje3mw27uaq" path="res://Assets/Player Assets/Player.png" id="1_v0iea"]
+[ext_resource type="Texture2D" uid="uid://dgw5w17kj8630" path="res://Assets/Player Assets/playerAir.png" id="2_vgqql"]
+[ext_resource type="Texture2D" uid="uid://dpvqpnh300kpc" path="res://Assets/Player Assets/playerWalk.png" id="3_6t5aa"]
+[ext_resource type="Texture2D" uid="uid://bi48jx1wcvff3" path="res://Assets/Player Assets/Slash_Placeholder.png" id="4_ukyrk"]
+[ext_resource type="Script" uid="uid://bn2ttpk4sfujv" path="res://Scripts/States.gd" id="5_e30d2"]
+[ext_resource type="Script" uid="uid://scdj4ukmmifr" path="res://Scripts/IdleState.gd" id="5_uwfu8"]
+[ext_resource type="Script" uid="uid://cawa6de17q2yf" path="res://Scripts/LockedState.gd" id="6_d36ei"]
+[ext_resource type="Script" uid="uid://jvuv4ucrx5bo" path="res://Scripts/RunState.gd" id="6_tnia3"]
+[ext_resource type="Script" uid="uid://ckq88e624j7sq" path="res://Scripts/JumpState.gd" id="8_dewun"]
+[ext_resource type="Script" uid="uid://dv66mxjbla8tw" path="res://Scripts/JumpPeakState.gd" id="9_a6hnc"]
+[ext_resource type="Script" uid="uid://yaeupcntllmc" path="res://Scripts/FallState.gd" id="10_d36ei"]
+[ext_resource type="Script" uid="uid://r0w2i4uxygxh" path="res://Scripts/SlashState.gd" id="12_i042p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3wgy"]
+atlas = ExtResource("2_vgqql")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cvnsp"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6t5aa"]
+atlas = ExtResource("1_v0iea")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3smsa"]
+atlas = ExtResource("2_vgqql")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vgqql"]
+atlas = ExtResource("3_6t5aa")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fkybt"]
+atlas = ExtResource("3_6t5aa")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vgqql"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3wgy")
+}],
+"loop": true,
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cvnsp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6t5aa")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3smsa")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_ukyrk")
+}],
+"loop": true,
+"name": &"slash",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vgqql")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fkybt")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fkybt"]
+size = Vector2(5, 7)
+
+[node name="player" type="CharacterBody2D" groups=["player"]]
+script = ExtResource("1_cvnsp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_vgqql")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_fkybt")
+
+[node name="Camera" type="Camera2D" parent="."]
+zoom = Vector2(1.5, 1.5)
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("5_e30d2")
+
+[node name="Locked" type="Node" parent="StateMachine"]
+script = ExtResource("6_d36ei")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("5_uwfu8")
+
+[node name="Run" type="Node" parent="StateMachine"]
+script = ExtResource("6_tnia3")
+
+[node name="Jump" type="Node" parent="StateMachine"]
+script = ExtResource("8_dewun")
+
+[node name="JumpPeak" type="Node" parent="StateMachine"]
+script = ExtResource("9_a6hnc")
+
+[node name="Fall" type="Node" parent="StateMachine"]
+script = ExtResource("10_d36ei")
+
+[node name="Slash" type="Node" parent="StateMachine"]
+script = ExtResource("12_i042p")

@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3 uid="uid://buvqtchimqqv2"]
+
+[ext_resource type="Texture2D" uid="uid://cwqw35bb0ltwx" path="res://Assets/Tile Assets/Background.png" id="1_sn1xx"]
+
+[node name="background" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_sn1xx")

@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://c4ej83pmiayuo"]
+
+[ext_resource type="Texture2D" uid="uid://ty3k27qu4i4x" path="res://Assets/Tile Assets/FireSprite.png" id="1_5cwls"]
+[ext_resource type="Script" uid="uid://3vw05qiem2bu" path="res://Screen/FireScript.gd" id="1_h0hi0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h0hi0"]
+size = Vector2(6, 6)
+
+[node name="Fire" type="Node2D"]
+script = ExtResource("1_h0hi0")
+
+[node name="FireArea" type="Area2D" parent="."]
+
+[node name="FireCollision" type="CollisionShape2D" parent="FireArea"]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_h0hi0")
+
+[node name="FireSprite" type="Sprite2D" parent="."]
+texture = ExtResource("1_5cwls")
+
+[connection signal="body_entered" from="FireArea" to="." method="OnFireBodyEntered"]
